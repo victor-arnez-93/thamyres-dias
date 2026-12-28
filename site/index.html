@@ -1,0 +1,2473 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thamyres Dias | Personal trainer em João Pessoa e online</title>
+    <meta
+      name="description"
+      content="Personal trainer presencial em João Pessoa, treinos em casa online e planilha digital. Faz o que pode, no tempo que tem, do jeito que dá."
+    />
+    <meta property="og:title" content="Thamyres Dias | Personal trainer" />
+    <meta property="og:description" content="Faz o que pode, no tempo que tem, do jeito que dá." />
+    <meta property="og:image" content="img/og.jpg" />
+    <meta name="theme-color" content="#ff8f00" />
+    <link rel="icon" href="img/icone.png" />
+    <link rel="preload" as="image" href="img/txia.webp" />
+    <style>
+      @font-face {
+        font-family: Anybody;
+        src: url(fonts/anybody.woff2) format("woff2");
+        font-weight: 100 900;
+        font-stretch: 50% 150%;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: RedHat;
+        src: url(fonts/redhat.woff2) format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      :root {
+        --sol: #ffae00;
+        --tan: #ff6a00;
+        --bor: #211814;
+        --are: #f7ead6;
+        --mar: #0a5c66;
+        --cl: #fffaf1;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font:
+          400 1.0625em/1.6 RedHat,
+          system-ui,
+          sans-serif;
+        color: var(--bor);
+        background: var(--are);
+        overflow-x: hidden;
+      }
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      .an {
+        font-family: Anybody, Impact, sans-serif;
+        font-weight: 800;
+        line-height: 1;
+        text-wrap: balance;
+      }
+      p {
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+      }
+      .i {
+        width: 1.15em;
+        height: 1.15em;
+        fill: currentColor;
+        flex: none;
+      }
+      .bt {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65em;
+        min-height: 54px;
+        padding: 0.7em 1.5em;
+        font-weight: 700;
+        line-height: 1.2;
+        text-decoration: none;
+        text-align: center;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s,
+          color 0.2s;
+      }
+      .p1 {
+        background: var(--bor);
+        color: var(--cl);
+        border-radius: 14px;
+        box-shadow:
+          0 6px 0 #000,
+          0 14px 26px rgba(60, 20, 0, 0.28);
+      }
+      .p1:hover {
+        transform: translateY(2px);
+        box-shadow:
+          0 4px 0 #000,
+          0 10px 20px rgba(60, 20, 0, 0.28);
+      }
+      .p1:active {
+        transform: translateY(6px);
+        box-shadow: 0 0 0 #000;
+      }
+      .p2 {
+        border: 2px solid currentColor;
+        border-radius: 99px;
+      }
+      .p2:hover {
+        background: var(--bor);
+        color: var(--cl);
+        border-color: var(--bor);
+      }
+      :focus-visible {
+        outline: 3px solid var(--mar);
+        outline-offset: 4px;
+      }
+      .fl {
+        position: fixed;
+        right: 16px;
+        z-index: 50;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 1.45rem;
+        box-shadow: 0 6px 20px rgba(30, 10, 0, 0.35);
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      #zap {
+        bottom: 16px;
+        background: #1fa855;
+        color: #fff;
+      }
+      #topo {
+        bottom: 80px;
+        background: var(--cl);
+        color: var(--bor);
+        font-size: 1.1rem;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+      }
+      #topo.on {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .topo {
+        position: absolute;
+        z-index: 5;
+        left: 0;
+        right: 0;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px clamp(18px, 4vw, 60px);
+      }
+      .lg img {
+        width: clamp(108px, 9.5vw, 142px);
+        height: auto;
+      }
+      .topo nav {
+        display: flex;
+        gap: 30px;
+        font-weight: 600;
+      }
+      .topo nav a {
+        text-decoration: none;
+        padding: 12px 0;
+        border-bottom: 2px solid transparent;
+      }
+      .topo nav a:hover {
+        border-color: var(--bor);
+      }
+      /* abertura */
+      .hero {
+        position: relative;
+        min-height: max(100svh, 740px);
+        overflow: hidden;
+        background:
+          url(img/grao.webp),
+          radial-gradient(circle at 74% 46%, #ffd24a 0, #ffb300 21%, transparent 21.2%),
+          radial-gradient(
+            circle at 74% 46%,
+            rgba(255, 190, 30, 0.5) 0,
+            rgba(255, 190, 30, 0.5) 33%,
+            transparent 33.2%
+          ),
+          radial-gradient(
+            circle at 74% 46%,
+            rgba(255, 170, 20, 0.35) 0,
+            rgba(255, 170, 20, 0.35) 47%,
+            transparent 47.2%
+          ),
+          linear-gradient(165deg, #ff9d00, #ff6a00 75%);
+      }
+      .hero h1 {
+        position: absolute;
+        left: clamp(18px, 4vw, 60px);
+        top: clamp(108px, 15.5svh, 150px);
+        width: min(51vw, 860px);
+        font-weight: 900;
+        text-transform: uppercase;
+        z-index: 1;
+      }
+      .hero h1 span {
+        display: block;
+        width: max-content;
+        font-size: min(6.6vw, 12.6svh, 104px);
+        line-height: 0.98;
+        transform-origin: 0 0;
+        white-space: nowrap;
+      }
+      .eu {
+        position: absolute;
+        right: 1.5vw;
+        bottom: calc(var(--pe) + 34px);
+        height: min(calc(100svh - 268px), 697px, 49vw);
+        min-height: 340px;
+        width: auto;
+        max-width: none;
+        z-index: 2;
+        filter: drop-shadow(0 20px 26px rgba(110, 30, 0, 0.28));
+      }
+      .hero {
+        --pe: 128px;
+      }
+      .monta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+      }
+      .palco {
+        position: relative;
+        height: 200px;
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+        perspective: 1500px;
+        --hw: 300px;
+        --mw: 380px;
+        --hs: 102px;
+        --ms: 52px;
+      }
+      .halter {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform-style: preserve-3d;
+      }
+      .rolo {
+        position: absolute;
+        transform-style: preserve-3d;
+      }
+      .face {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font:
+          800 1rem/1.02 Anybody,
+          sans-serif;
+        white-space: pre-line;
+        backface-visibility: hidden;
+        color: var(--cl);
+        background: linear-gradient(90deg, #120c0a, #3a2d27 7%, #2b211c 50%, #3a2d27 93%, #120c0a);
+        border-block: 1px solid #5b4a41;
+      }
+      .face::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: var(--d, 0);
+        pointer-events: none;
+      }
+      .r0 .face,
+      .r2 .face {
+        font-size: 33px;
+        font-stretch: 105%;
+      }
+      .r1 .face {
+        font-size: 29px;
+        color: var(--bor);
+        background:
+          repeating-linear-gradient(60deg, #0001 0 2px, transparent 2px 6px),
+          repeating-linear-gradient(-60deg, #0001 0 2px, transparent 2px 6px),
+          linear-gradient(90deg, #96908a, #f3f0ec 12%, #d6d2cc 50%, #f3f0ec 88%, #96908a);
+        border-color: #fff8;
+      }
+      .tampa {
+        position: absolute;
+        background: radial-gradient(circle, #4c3d35 0 24%, #1a1310 25% 52%, #33271f 53%);
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+        backface-visibility: hidden;
+      }
+      .toques {
+        position: absolute;
+        inset: -34px 0 0;
+        display: flex;
+        justify-content: center;
+      }
+      .toques button {
+        position: relative;
+        touch-action: pan-y;
+        user-select: none;
+      }
+      .toques button:nth-child(2) {
+        width: var(--mw);
+      }
+      .toques button {
+        width: var(--hw);
+      }
+      .toques span {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        background: var(--cl);
+        padding: 4px 14px;
+        border-radius: 99px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(80, 20, 0, 0.22);
+      }
+      .toques button:nth-child(2) span {
+        top: 50px;
+      }
+      .pe {
+        height: var(--pe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        padding: 0 90px 8px 20px;
+      }
+      .dica {
+        font-weight: 600;
+        max-width: 290px;
+        text-align: left;
+        line-height: 1.35;
+      }
+      .acoes {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      /* jeitos */
+      .jeitos {
+        background: url(img/areia.webp), var(--are);
+        padding: clamp(80px, 9vw, 140px) clamp(18px, 5vw, 80px);
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: clamp(24px, 3vw, 48px);
+        max-width: none;
+      }
+      .cab {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 20px 60px;
+        align-items: end;
+        margin-bottom: 20px;
+        width: 100%;
+      }
+      h2 {
+        font-size: clamp(2.3rem, 5.1vw, 4.7rem);
+        font-stretch: 112%;
+      }
+      h3 {
+        font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+        font-stretch: 108%;
+        margin-bottom: 0.5em;
+      }
+      .j {
+        position: relative;
+      }
+      .j > div:last-child {
+        position: relative;
+        background: var(--cl);
+        padding: clamp(22px, 2.4vw, 36px);
+        border-radius: 4px 34px 4px 34px;
+        box-shadow: 0 18px 40px rgba(90, 40, 0, 0.13);
+      }
+      .j .bt {
+        margin-top: 20px;
+      }
+      .j.a {
+        grid-column: 1/6;
+        grid-row: 2/4;
+      }
+      .j.a img {
+        width: 100%;
+        height: auto;
+        border-radius: 34px 4px 0 0;
+        aspect-ratio: 1/1.12;
+        object-fit: cover;
+        object-position: 35% 50%;
+      }
+      .j.a > div {
+        margin: -46px 0 0 34px;
+      }
+      .j.b {
+        grid-column: 6/13;
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        align-items: center;
+      }
+      .j.b > div:last-child {
+        margin-left: -24px;
+        padding-left: 56px;
+      }
+      .j.c {
+        grid-column: 7/13;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: end;
+      }
+      .j.c img {
+        width: 86%;
+        height: auto;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: 50% 40%;
+        border-radius: 4px 34px 0 4px;
+      }
+      .j.c > div {
+        margin: -34px 0 0 60px;
+      }
+      .fone {
+        position: relative;
+        z-index: 1;
+        width: 250px;
+        aspect-ratio: 432/766;
+        border-radius: 34px;
+        border: 9px solid var(--bor);
+        background: var(--bor);
+        overflow: hidden;
+        box-shadow: 0 26px 50px rgba(70, 25, 0, 0.32);
+      }
+      .fone video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 25px;
+      }
+      .j.sel > div:last-child {
+        outline: 4px solid var(--tan);
+        outline-offset: 5px;
+      }
+      /* sala */
+      .casa {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.35fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+        padding: clamp(80px, 8vw, 130px) clamp(18px, 6vw, 100px);
+        background:
+          linear-gradient(#e9ddd3 0 58%, #fff9 58% 58.6%, transparent 58.6%),
+          repeating-linear-gradient(90deg, #c9b8ab 0 1px, transparent 1px 180px),
+          linear-gradient(#efe7e0, #dfd2c8);
+      }
+      .casa::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 58%;
+        background: repeating-linear-gradient(90deg, transparent 0 46px, #0000000d 46px 48px);
+      }
+      .casa > * {
+        position: relative;
+      }
+      .sala > p {
+        max-width: 560px;
+        margin: 18px 0 34px;
+      }
+      .coisas {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        max-width: 780px;
+      }
+      .coisas button {
+        padding: 16px 6px 12px;
+        border-radius: 20px;
+        background: #fffc;
+        border: 2px solid transparent;
+        transition: 0.25s;
+        box-shadow: 0 8px 20px rgba(80, 50, 30, 0.12);
+      }
+      .coisas svg {
+        width: min(100%, 104px);
+        display: block;
+        margin: 0 auto 6px;
+        transition: transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+      }
+      .coisas b {
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+      .coisas button:hover svg {
+        transform: translateY(-4px);
+      }
+      .coisas [aria-pressed="true"] {
+        background: var(--sol);
+        border-color: var(--bor);
+      }
+      .coisas [aria-pressed="true"] svg {
+        transform: translateY(-10px) rotate(-5deg);
+      }
+      .aula {
+        margin-top: 34px;
+        max-width: 640px;
+        min-height: 206px;
+      }
+      .aula p {
+        margin-bottom: 20px;
+      }
+      .aula [hidden] {
+        display: none;
+      }
+      .tela {
+        display: grid;
+        place-items: center;
+      }
+      .fone.g {
+        width: min(330px, 76vw);
+        transform: rotate(3deg);
+      }
+      .dez {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        text-align: center;
+        background: url(img/grao.webp), linear-gradient(#ffb000, #ff6a00);
+        transition: opacity 0.4s;
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      .dez b {
+        font-size: 9.5rem;
+        font-weight: 900;
+        font-stretch: 80%;
+        line-height: 0.9;
+      }
+      .dez.off {
+        opacity: 0;
+      }
+      /* quadra */
+      .quadra {
+        position: relative;
+        background: url(img/grao.webp), linear-gradient(#0b6570, #074a53);
+        color: var(--cl);
+        padding: clamp(80px, 8vw, 120px) clamp(18px, 6vw, 100px) 0;
+        overflow: hidden;
+      }
+      .linhas {
+        opacity: 0.62;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .quadra > div {
+        position: relative;
+      }
+      .jogo {
+        display: grid;
+        grid-template-columns: 1fr 250px;
+        gap: 30px;
+        margin-top: 30px;
+      }
+      .caps {
+        display: grid;
+        padding-bottom: 90px;
+      }
+      .caps article {
+        grid-area: 1/1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(30px);
+      }
+      .caps .on {
+        transition:
+          opacity 0.45s,
+          transform 0.45s;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .ft {
+        height: min(520px, 62vh);
+        border-radius: 26px;
+        overflow: hidden;
+        background: #063c44;
+      }
+      .ft img,
+      .ft video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 22%;
+      }
+      .ft video {
+        object-position: 62% 50%;
+      }
+      .bola2 {
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 34% 28%, #ffc65a, #ff7a00 48%, #c94300);
+        color: var(--bor);
+        font-size: clamp(3rem, 6vw, 5.4rem);
+      }
+      .bola2 span {
+        font-weight: 900;
+      }
+      .tx b {
+        display: block;
+        font-size: clamp(2.6rem, 5vw, 4.8rem);
+        font-stretch: 85%;
+        margin-bottom: 0.35em;
+        color: var(--sol);
+      }
+      .tx .bt {
+        margin-top: 22px;
+      }
+      .cl {
+        background: var(--sol);
+        color: var(--bor);
+        border-radius: 14px;
+        box-shadow: 0 6px 0 #a35b00;
+      }
+      .raia {
+        position: relative;
+        min-height: 560px;
+      }
+      #bola {
+        position: absolute;
+        left: 50%;
+        bottom: 44px;
+        width: 168px;
+        height: 168px;
+        margin-left: -84px;
+        touch-action: manipulation;
+        will-change: transform;
+        z-index: 2;
+      }
+      #bola i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 13px, #a83a0033 13px 15px),
+          radial-gradient(circle at 33% 26%, #fff3d6 0 4%, #ffc04a 12%, #ff7a00 52%, #b83c00);
+      }
+      .sombra {
+        position: absolute;
+        left: 50%;
+        bottom: 32px;
+        width: 160px;
+        height: 24px;
+        margin-left: -80px;
+        border-radius: 50%;
+        background: #02282e;
+        filter: blur(7px);
+      }
+      .toca {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 226px;
+        text-align: center;
+        font-weight: 700;
+        transition: opacity 0.3s;
+      }
+      .toca.off {
+        opacity: 0;
+      }
+      /* lipedema */
+      .lip {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+        align-items: center;
+        background:
+          repeating-linear-gradient(90deg, #e8a57a22 0 2px, transparent 2px 9px),
+          linear-gradient(120deg, #ffe3c8, #fbd0ad);
+      }
+      .lip img {
+        width: 100%;
+        height: 100%;
+        max-height: 860px;
+        object-fit: cover;
+        object-position: 50% 30%;
+      }
+      .lip > div {
+        padding: clamp(50px, 6vw, 100px) clamp(18px, 6vw, 100px);
+      }
+      .lip h2 {
+        font-size: clamp(2.2rem, 4.2vw, 3.9rem);
+      }
+      .lip p {
+        margin-top: 20px;
+        max-width: 560px;
+      }
+      .lip .bt {
+        margin: 30px 0 20px;
+      }
+      .lip small {
+        display: block;
+        max-width: 520px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      /* aluna */
+      .alu {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 1fr);
+        gap: clamp(30px, 5vw, 90px);
+        align-items: center;
+        padding: clamp(70px, 8vw, 120px) clamp(18px, 6vw, 100px);
+        background: url(img/areia.webp), var(--are);
+      }
+      .alu img {
+        width: 100%;
+        height: auto;
+        border-radius: 34px 4px 34px 4px;
+      }
+      .alu h2 {
+        font-size: clamp(2.1rem, 4vw, 3.7rem);
+      }
+      .alu p {
+        margin: 22px 0 28px;
+        max-width: 560px;
+      }
+      /* sol */
+      .jp {
+        position: relative;
+        background: #e9c48f;
+        overflow: hidden;
+      }
+      #mar {
+        display: block;
+        width: 100%;
+        height: min(640px, 78vh);
+      }
+      .hora {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: min(640px, 78vh);
+        pointer-events: none;
+        text-align: center;
+        color: var(--bor);
+      }
+      .hora b {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        font-size: clamp(3.4rem, 7vw, 6rem);
+        font-weight: 900;
+        font-stretch: 80%;
+      }
+      .hora span {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .chao {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+        align-items: center;
+        padding: 60px clamp(18px, 6vw, 100px) 90px;
+        background: url(img/areia.webp), linear-gradient(#e2b57b, #f1d6ab);
+      }
+      .chao > div > p {
+        margin: 20px 0 28px;
+        max-width: 640px;
+      }
+      .placa {
+        position: relative;
+        justify-self: center;
+        width: min(360px, 100%);
+        padding-bottom: 40px;
+      }
+      .placa::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 52px;
+        bottom: 0;
+        width: 18px;
+        margin-left: -9px;
+        background: linear-gradient(90deg, #5d3a20, #8a5a33, #5d3a20);
+      }
+      .placa .p,
+      .placa p {
+        font-weight: 600;
+        text-align: center !important;
+        margin: 0 0 18px !important;
+      }
+      .placa ul {
+        list-style: none;
+        padding: 0;
+        position: relative;
+      }
+      .placa li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 86%;
+        margin-bottom: 12px;
+        padding: 11px 34px 11px 22px;
+        color: var(--cl);
+        font:
+          700 1.2rem Anybody,
+          sans-serif;
+        background: repeating-linear-gradient(2deg, #0001 0 2px, transparent 2px 9px), #a8501c;
+        clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+      }
+      .placa li:nth-child(even) {
+        margin-left: 14%;
+        background-color: var(--mar);
+        clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 50%);
+        padding: 11px 22px 11px 38px;
+      }
+      .placa i {
+        font-style: normal;
+        opacity: 0.85;
+        font-size: 1rem;
+      }
+      /* fim */
+      .fim {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: stretch;
+        background: url(img/grao.webp), linear-gradient(140deg, #ffb300, #ff7200);
+      }
+      .fim > img {
+        order: 2;
+        width: 100%;
+        height: 100%;
+        max-height: 820px;
+        object-fit: cover;
+        object-position: 50% 40%;
+      }
+      .fim > div {
+        align-self: center;
+        padding: clamp(60px, 7vw, 120px) clamp(18px, 6vw, 100px);
+      }
+      .fim p {
+        margin: 24px 0 32px;
+        max-width: 520px;
+        font-size: 1.12rem;
+      }
+      footer {
+        background: var(--bor);
+        color: var(--cl);
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        padding: 48px 20px 40px;
+        text-align: center;
+      }
+      footer img {
+        width: 120px;
+        height: auto;
+      }
+      footer .an {
+        font-size: 2rem;
+        color: var(--sol);
+        margin: 6px 0 4px;
+      }
+      footer p {
+        text-align: center;
+        hyphens: none;
+      }
+      footer a {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        min-height: 32px;
+      }
+      .rs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 24px;
+      }
+      .sobe {
+        opacity: 0;
+        transform: translateY(34px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+      }
+      .sobe.v {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 1100px) and (min-width: 801px) {
+        .hero h1 {
+          width: 49vw;
+        }
+        .eu {
+          right: 0;
+        }
+        .palco {
+          --hw: 240px;
+          --mw: 290px;
+          --hs: 88px;
+          --ms: 46px;
+        }
+        .r0 .face,
+        .r2 .face {
+          font-size: 27px;
+        }
+        .r1 .face {
+          font-size: 23px;
+        }
+        .pe {
+          padding-right: 80px;
+          gap: 20px;
+        }
+        .dica {
+          max-width: 210px;
+        }
+        .j.b,
+        .j.c {
+          grid-column: 6/13;
+        }
+        .j.b {
+          grid-template-columns: 200px 1fr;
+        }
+        .j.b .fone {
+          width: 200px;
+        }
+        .jogo {
+          grid-template-columns: 1fr 190px;
+        }
+      }
+      @media (max-width: 800px) {
+        .topo nav {
+          display: none;
+        }
+        .topo {
+          justify-content: center;
+          padding-top: 14px;
+        }
+        .lg img {
+          width: 112px;
+        }
+        .hero {
+          --pe: 196px;
+          min-height: max(100svh, 770px);
+          background:
+            url(img/grao.webp),
+            radial-gradient(circle at 50% 50%, #ffd24a 0, #ffb300 36%, transparent 36.4%),
+            radial-gradient(
+              circle at 50% 50%,
+              rgba(255, 190, 30, 0.5) 0,
+              rgba(255, 190, 30, 0.5) 56%,
+              transparent 56.4%
+            ),
+            linear-gradient(165deg, #ff9d00, #ff6a00 75%);
+        }
+        .hero h1 {
+          top: 84px;
+          left: 18px;
+          width: calc(100vw - 36px);
+        }
+        .hero h1 span {
+          font-size: min(12vw, 6.5svh);
+        }
+        .eu {
+          right: 50%;
+          transform: translateX(50%);
+          height: calc(max(100svh, 770px) - 468px);
+          min-height: 0;
+          max-height: 500px;
+          bottom: calc(var(--pe) + 44px);
+        }
+        .palco {
+          height: min(34vw, 170px);
+          width: 100vw;
+          --hw: 33vw;
+          --mw: 32vw;
+          --hs: min(14.6vw, 76px);
+          --ms: min(9.2vw, 48px);
+        }
+        .r0 .face,
+        .r2 .face {
+          font-size: min(4.1vw, 25px);
+          font-stretch: 92%;
+        }
+        .r1 .face {
+          font-size: min(3.7vw, 22px);
+          font-stretch: 88%;
+        }
+        .toques {
+          inset: -24px 0 0;
+        }
+        .toques span {
+          font-size: 0.85rem;
+          padding: 3px 10px;
+        }
+        .toques button:nth-child(2) span {
+          top: 22px;
+        }
+        .pe {
+          flex-direction: column;
+          gap: 12px;
+          padding: 0 18px 12px;
+          justify-content: center;
+        }
+        .dica {
+          max-width: none;
+          text-wrap: balance;
+          text-align: center;
+          font-size: 0.95rem;
+        }
+        .acoes {
+          flex-direction: column;
+          gap: 19px;
+          width: 100%;
+        }
+        .fim .bt {
+          width: 100%;
+        }
+        .pe {
+          align-items: stretch;
+        }
+        .pe .bt {
+          min-height: 50px;
+          padding: 0.5em 1em;
+        }
+        .pe .p2 {
+          margin-right: 68px;
+        }
+        .jeitos {
+          display: block;
+        }
+        .cab {
+          display: block;
+        }
+        .cab p {
+          margin-top: 18px;
+        }
+        .j {
+          margin-top: 44px;
+        }
+        .j.a > div {
+          margin-left: 14px;
+        }
+        .j.b {
+          display: block;
+        }
+        .j.b .fone {
+          margin: 0 auto;
+          width: 220px;
+        }
+        .j.b > div:last-child {
+          margin: -90px 0 0;
+          padding: 116px 22px 24px;
+        }
+        .j.c img {
+          width: 94%;
+        }
+        .j.c > div {
+          margin-left: 14px;
+        }
+        .j .bt {
+          width: 100%;
+        }
+        .casa {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .coisas {
+          grid-template-columns: repeat(6, 1fr);
+          gap: 10px;
+        }
+        .coisas button {
+          grid-column: span 2;
+          padding: 12px 2px 10px;
+        }
+        .coisas button:nth-child(n + 4) {
+          grid-column: span 3;
+        }
+        .coisas svg {
+          width: 78px;
+        }
+        .coisas b {
+          font-size: 0.92rem;
+        }
+        .aula {
+          min-height: 0;
+        }
+        .aula .bt {
+          width: 100%;
+        }
+        .fone.g {
+          width: 240px;
+        }
+        .dez b {
+          font-size: 7rem;
+        }
+        .quadra {
+          padding-inline: 18px;
+        }
+        .jogo {
+          display: block;
+        }
+        .caps {
+          padding-bottom: 0;
+        }
+        .caps article {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          align-content: start;
+        }
+        .ft {
+          height: 300px;
+        }
+        .tx b {
+          font-size: 3rem;
+          margin-bottom: 0.2em;
+        }
+        .tx .bt {
+          width: 100%;
+        }
+        .raia {
+          min-height: 280px;
+        }
+        #bola {
+          width: 128px;
+          height: 128px;
+          margin-left: -64px;
+          bottom: 36px;
+        }
+        .sombra {
+          width: 120px;
+          margin-left: -60px;
+          bottom: 26px;
+        }
+        .toca {
+          bottom: 174px;
+        }
+        .lip,
+        .alu,
+        .fim,
+        .chao {
+          grid-template-columns: 1fr;
+        }
+        .lip img {
+          max-height: 480px;
+        }
+        .lip .bt,
+        .alu .bt,
+        .chao .bt {
+          width: 100%;
+        }
+        .alu img {
+          order: -1;
+        }
+        .fim > img {
+          order: -1;
+          max-height: 460px;
+          object-position: 50% 24%;
+        }
+        .fim > div {
+          padding-bottom: 70px;
+        }
+        #mar,
+        .hora {
+          height: 470px;
+        }
+        .chao {
+          gap: 44px;
+          padding-top: 44px;
+          padding-bottom: 60px;
+        }
+        footer {
+          padding-bottom: 36px;
+        }
+        .rs {
+          flex-direction: column;
+          align-items: center;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ícones usados na página --><svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <symbol id="i-whatsapp" viewBox="0 0 448 512">
+        <path
+          d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480
+117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222
+0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3
+18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2
+130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1
+300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12
+1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7
+.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7
+1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2
+15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"
+        />
+      </symbol>
+      <symbol id="i-extra-2" viewBox="0 0 384 512">
+        <path
+          d="M169.4 502.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224
+402.7 224 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 370.7-105.4-105.4c-12.5-12.5-32.8-12.5-45.3
+0s-12.5 32.8 0 45.3l160 160z"
+        />
+      </symbol>
+      <symbol id="i-youtube" viewBox="0 0 576 512">
+        <path
+          d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7
+75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8
+41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8
+11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"
+        />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 448 512">
+        <path
+          d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6
+74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7
+27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8
+1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2
+93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58
+36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1
+9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7
+9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7
+22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+        />
+      </symbol>
+      <symbol id="i-extra-5" viewBox="0 0 384 512">
+        <path
+          d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160
+109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3
+0s12.5-32.8 0-45.3l-160-160z"
+        />
+      </symbol>
+    </svg>
+    <header class="topo">
+      <a href="#inicio" class="lg"
+        ><img src="img/logo.png" width="566" height="282" alt="Thamyres Dias Personal Trainer"
+      /></a>
+      <nav>
+        <a href="#jeitos">Como treinar</a><a href="#casa">Em casa</a
+        ><a href="#recomeco">Minha história</a><a href="#lipedema">Lipedema</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <h1 aria-label="Faz o que pode, no tempo que tem, do jeito que dá.">
+          <span aria-hidden="true">Faz o que pode,</span><span aria-hidden="true">no tempo que tem,</span
+          ><span aria-hidden="true">do jeito que dá.</span>
+        </h1>
+        <img
+          class="eu"
+          src="img/txia.webp"
+          width="656"
+          height="697"
+          alt="Thamyres Dias sorrindo e apontando para cima"
+        />
+        <div class="monta">
+          <div class="palco">
+            <div class="halter" id="halter" aria-hidden="true"></div>
+            <div class="toques">
+              <button data-k="0"><span>Eu tenho</span></button
+              ><button data-k="1"><span>Treino</span></button
+              ><button data-k="2"><span>Quero</span></button>
+            </div>
+          </div>
+          <div class="pe">
+            <p class="dica">Toque em cada parte do halter e monte o seu treino.</p>
+            <p class="sr" id="fala" aria-live="polite"></p>
+            <div class="acoes">
+              <a class="bt p1" id="manda" href="https://wa.me/558194170713"
+                ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg
+                ><span>Mandar pra Txia</span></a
+              ><a class="bt p2" id="combina" href="#jeitos"
+                ><span></span><svg class="i" aria-hidden="true"><use href="#i-extra-2" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="jeitos" class="jeitos">
+        <div class="cab">
+          <h2>Três jeitos de treinar com a Txia</h2>
+          <p>
+            Presencial, em casa ou na sua academia. O que muda é o lugar: quem monta o treino e cobra
+            você sou eu, Thamyres Dias, há duas décadas nesse trabalho.
+          </p>
+        </div>
+        <article class="j a" id="j2">
+          <img
+            src="img/presencial.webp"
+            width="1300"
+            height="1365"
+            loading="lazy"
+            alt="Thamyres de costas na academia, com camiseta de personal trainer e uma bola de pilates"
+          />
+          <div>
+            <h3>Personal em João&nbsp;Pessoa</h3>
+            <p>
+              Aula presencial comigo do seu lado, corrigindo e puxando. Atendo alunas e alunos na capital
+              da Paraíba.
+            </p>
+            <a
+              class="bt p1"
+              data-m="Oi, Txia! Vim pelo site e quero saber do personal presencial em João Pessoa."
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Quero presencial</a
+            >
+          </div>
+        </article>
+        <article class="j b" id="j0">
+          <div class="fone">
+            <video
+              src="vid/casa.mp4"
+              poster="vid/casa.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              aria-label="Thamyres dando aula na sala de casa"
+            ></video>
+          </div>
+          <div>
+            <h3>Treinos em casa, online</h3>
+            <p>
+              O TD Online foi criado para mulheres reais, de vida corrida. Você treina sem sair de casa,
+              no horário que cabe na sua rotina, com treinos variados.
+            </p>
+            <a class="bt p1" data-m="Oi, Txia! Vim pelo site e quero saber dos treinos em casa online."
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Quero em casa</a
+            >
+          </div>
+        </article>
+        <article class="j c" id="j1">
+          <img
+            src="img/planilha.webp"
+            width="1100"
+            height="752"
+            loading="lazy"
+            alt="Thamyres sorrindo com um tablet na mão"
+          />
+          <div>
+            <h3>Planilha digital</h3>
+            <p>
+              Cansada de chegar na academia e não saber o que treinar? Você recebe a sua planilha de
+              treino com vídeos. Se quiser, combinamos também a avaliação física.
+            </p>
+            <a class="bt p1" data-m="Oi, Txia! Vim pelo site e quero saber da planilha digital."
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Quero a planilha</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section id="casa" class="casa">
+        <div class="sala">
+          <h2>O que você tem na sala?</h2>
+          <p>
+            Toque no que já existe aí na sua casa. Eu mostro um trecho de uma aula minha que dá para
+            fazer com isso.
+          </p>
+          <div class="coisas" id="coisas">
+            <button data-c="p" aria-pressed="false">
+              <svg viewBox="0 0 120 100">
+                <ellipse cx="60" cy="90" rx="44" ry="7" fill="#0002" />
+                <path d="M20 26v54c0 8 18 14 40 14s40-6 40-14V26z" fill="#d8430d" />
+                <path
+                  d="M20 58c0 8 18 13 40 13s40-5 40-13"
+                  fill="none"
+                  stroke="#a83206"
+                  stroke-width="3"
+                />
+                <ellipse cx="60" cy="26" rx="40" ry="14" fill="#f36a2c" />
+                <circle cx="60" cy="25" r="3" fill="#a83206" /></svg
+              ><b>Banquinho</b>
+            </button>
+            <button data-c="s" aria-pressed="false">
+              <svg viewBox="0 0 120 100">
+                <ellipse cx="60" cy="88" rx="54" ry="7" fill="#0002" />
+                <path d="M6 62l22-14h86l-20 14z" fill="#4a403b" />
+                <path d="M6 62h88v22H6z" fill="#2b221e" />
+                <path d="M94 62l20-14v20L94 84z" fill="#171210" />
+                <path d="M14 72h72" stroke="#ff8a1f" stroke-width="3" /></svg
+              ><b>Step</b>
+            </button>
+            <button data-c="h" aria-pressed="false">
+              <svg viewBox="0 0 120 100">
+                <ellipse cx="60" cy="86" rx="50" ry="7" fill="#0002" />
+                <path d="M38 56h44v12H38z" fill="#b9b4ae" />
+                <path d="M38 56h44v4H38z" fill="#e4e0da" />
+                <path d="M12 50l8-12h14l8 12v24l-8 12H20l-8-12z" fill="#2b221e" />
+                <path d="M78 50l8-12h14l8 12v24l-8 12H86l-8-12z" fill="#2b221e" />
+                <path d="M20 38h14l8 12H12zM86 38h14l8 12H78z" fill="#51463f" /></svg
+              ><b>Peso</b>
+            </button>
+            <button data-c="t" aria-pressed="false">
+              <svg viewBox="0 0 120 100">
+                <ellipse cx="60" cy="88" rx="44" ry="7" fill="#0002" />
+                <rect x="18" y="34" width="84" height="50" rx="16" fill="#2b221e" />
+                <path d="M42 34v50M62 34v50M82 34v50" stroke="#51463f" stroke-width="4" />
+                <rect x="14" y="52" width="92" height="13" rx="4" fill="#ff8a1f" />
+                <rect
+                  x="68"
+                  y="48"
+                  width="18"
+                  height="21"
+                  rx="4"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="4"
+                /></svg
+              ><b>Caneleira</b>
+            </button>
+            <button data-c="c" aria-pressed="false">
+              <svg viewBox="0 0 120 100">
+                <path d="M4 86l22-30h90L96 86z" fill="#0f7682" />
+                <path d="M4 86h92v5H4z" fill="#084750" />
+                <circle cx="34" cy="56" r="20" fill="#0c6470" />
+                <path
+                  d="M34 56a4 4 0 1 1 5 4 9 9 0 1 1 6-10 14 14 0 1 1-14-9"
+                  fill="none"
+                  stroke="#7fd0d4"
+                  stroke-width="3"
+                />
+                <path d="M34 36h80l-6 22H52" fill="#0f7682" /></svg
+              ><b>Colchonete</b>
+            </button>
+          </div>
+          <div class="aula" aria-live="polite">
+            <h3 id="at"></h3>
+            <p id="ap"></p>
+            <a class="bt p1" id="al" href="#"
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg><span></span></a
+            ><a
+              class="bt p1"
+              id="ay"
+              href="https://www.youtube.com/@thamyresdiaspersonaltrainer"
+              target="_blank"
+              rel="noopener"
+              ><svg class="i" aria-hidden="true"><use href="#i-youtube" /></svg
+              ><span>Ver os 10 treinos</span></a
+            >
+          </div>
+        </div>
+        <div class="tela">
+          <div class="fone g">
+            <video id="av" muted loop playsinline preload="none"></video>
+            <div class="dez" id="dez">
+              <b class="an">10</b><span>dias de treino<br />de graça</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recomeco" class="quadra">
+        <svg
+          class="linhas"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g fill="none" stroke="#fff" stroke-width="5" opacity=".17">
+            <path d="M-10 700h1460M720-10v710" />
+            <circle cx="720" cy="350" r="190" />
+            <path d="M-10 90h230v430H-10M1450 90h-230v430h230" />
+          </g>
+        </svg>
+        <div class="cab">
+          <h2>Caiu? Recomeça.</h2>
+          <p>
+            Eu já recomecei algumas vezes. Toque na bola para ela subir, e a cada quique eu conto um
+            pedaço.
+          </p>
+        </div>
+        <div class="jogo">
+          <div class="caps" id="caps">
+            <article class="on">
+              <div class="ft">
+                <img
+                  src="img/academia.webp"
+                  width="1200"
+                  height="1280"
+                  loading="lazy"
+                  alt="Thamyres na academia, com o macacão do estúdio"
+                />
+              </div>
+              <div class="tx">
+                <b class="an">8 anos</b>
+                <p>
+                  Por oito anos eu tive a minha própria academia. Em dezembro de 2023 foi o último dia de
+                  treino, de funcionamento e de vida do TD Studio Fitness.
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="ft">
+                <img
+                  src="img/danca.webp"
+                  width="720"
+                  height="756"
+                  loading="lazy"
+                  alt="Thamyres puxando uma aula de dança no palco"
+                />
+              </div>
+              <div class="tx">
+                <b class="an">2024</b>
+                <p>
+                  Foi um ano de retomar, reviver e sentir. Voltei aos atendimentos presenciais em
+                  silêncio, e terminei o ano com alunos presenciais, planilhas, projeto online e dois
+                  eventos.
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="ft">
+                <video
+                  src="vid/tv.mp4"
+                  poster="vid/tv.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Entrevista de Thamyres ao telejornal JPB1, na praia"
+                ></video>
+              </div>
+              <div class="tx">
+                <b class="an">2025</b>
+                <p>
+                  Teve o primeiro Aulão de Verão da Txia, no Bessa, das 5h às 9h da manhã. E teve
+                  entrevista ao JPB1 sobre exercício ao ar livre. Me respeita!
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="ft">
+                <img
+                  src="img/meia.webp"
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  alt="Thamyres sorrindo durante uma prova de corrida à noite"
+                />
+              </div>
+              <div class="tx">
+                <b class="an">21,095 km</b>
+                <p>
+                  Em 2026 voltei a correr, a postar e a me encontrar. Fui meia maratonista pela quarta
+                  vez, e em novembro já tinha outra prova marcada.
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="ft bola2"><span class="an">E você?</span></div>
+              <div class="tx">
+                <b class="an">Sua vez</b>
+                <p>
+                  Não precisa estar em forma para começar. Me conta onde você parou, e a gente recomeça
+                  daí.
+                </p>
+                <a class="bt cl" data-m="Oi, Txia! Vim pelo site e quero RECOMEÇAR."
+                  ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Quero recomeçar</a
+                >
+              </div>
+            </article>
+          </div>
+          <div class="raia" id="raia">
+            <span class="sombra" id="sombra"></span
+            ><button id="bola" aria-label="Quicar a bola e ver o próximo recomeço"><i></i></button
+            ><span class="toca" id="toca">Toque na bola</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="lipedema" class="lip">
+        <img
+          src="img/lipedema.webp"
+          width="1300"
+          height="1629"
+          loading="lazy"
+          alt="Thamyres correndo na orla com meias de compressão"
+        />
+        <div>
+          <h2>Sou personal e tenho lipedema</h2>
+          <p>
+            Descobri muito tarde. Passei anos com dores, fadiga e vergonha das minhas pernas, justo eu,
+            que vivo de treino. Descobrir, estudar e entender foi libertador.
+          </p>
+          <p>
+            Lipedema não tem cura, mas tem tratamento e tem controle. Se você já tem o diagnóstico, ou
+            desconfia, me chama para saber como é um treino pensado para isso.
+          </p>
+          <a class="bt p1" data-m="LIPEDEMA"
+            ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Escrever LIPEDEMA pra
+            Txia</a
+          >
+          <small
+            >O diagnóstico e o tratamento são feitos por médico. O treino caminha junto, não
+            substitui.</small
+          >
+        </div>
+      </section>
+
+      <section class="alu">
+        <div>
+          <h2>Menos 36&nbsp;kg, e o melhor nem foi isso</h2>
+          <p>
+            A Alanna treina comigo em João Pessoa. Ela foi de 116 para 80&nbsp;kg. Teve remédio, sim, e
+            teve muito treino. Como eu escrevi quando contei a história dela, o melhor ganho foi a saúde.
+            Cada corpo responde de um jeito.
+          </p>
+          <a class="bt p2" href="https://www.instagram.com/p/DeNOQOVI2aE/" target="_blank" rel="noopener"
+            ><svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>Ler a história da
+            Alanna</a
+          >
+        </div>
+        <img
+          src="img/alanna.webp"
+          width="1200"
+          height="992"
+          loading="lazy"
+          alt="Alanna sorrindo, pedalando na bicicleta da academia"
+        />
+      </section>
+
+      <section id="joaopessoa" class="jp">
+        <canvas id="mar" aria-hidden="true"></canvas>
+        <div class="hora">
+          <b class="an" id="hn">5h</b><span id="hl">o sol nasce em João Pessoa</span>
+        </div>
+        <div class="chao">
+          <div>
+            <h2>Onde o sol nasce primeiro</h2>
+            <p>
+              João Pessoa fica no ponto mais oriental das Américas, e aqui a gente aproveita: já teve
+              aulão começando às cinco da manhã. É na capital da Paraíba que eu atendo presencialmente.
+              Longe daqui, o treino vai até você pela tela.
+            </p>
+            <a
+              class="bt p1"
+              data-m="Oi, Txia! Vim pelo site. Moro em João Pessoa e quero saber os horários do presencial."
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Ver horários em João
+              Pessoa</a
+            >
+          </div>
+          <div class="placa">
+            <p>Por onde já levei a avaliação física</p>
+            <ul>
+              <li>João Pessoa <i>PB</i></li>
+              <li>Campina Grande <i>PB</i></li>
+              <li>Caruaru <i>PE</i></li>
+              <li>Santa Cruz <i>PE</i></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="fim">
+        <img
+          src="img/orla.webp"
+          width="1218"
+          height="1685"
+          loading="lazy"
+          alt="Thamyres correndo na orla de João Pessoa, entre coqueiros"
+        />
+        <div>
+          <h2>O tempo está passando de todo jeito.</h2>
+          <p>
+            Então bora usar ele a seu favor. Me chama, conta como é a sua rotina e a gente encaixa o
+            treino nela.
+          </p>
+          <div class="acoes">
+            <a class="bt p1" data-m="Oi, Txia! Vim pelo site e quero começar a treinar."
+              ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>Falar com a Txia</a
+            ><a
+              class="bt p2"
+              href="https://www.instagram.com/thamyresdiaspersonal/"
+              target="_blank"
+              rel="noopener"
+              ><svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>Ver no Instagram</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img
+        src="img/selo.png"
+        width="516"
+        height="538"
+        loading="lazy"
+        alt="TD, Thamyres Dias Personal Trainer"
+      /><b class="an">Xero da Txia!</b>
+      <p>Presencial em João Pessoa, PB, e online</p>
+      <p>
+        <a href="https://wa.me/558194170713" data-m="Oi, Txia! Vim pelo site."
+          >WhatsApp (81) 99417-0713</a
+        >
+      </p>
+      <p class="rs">
+        <a href="https://www.instagram.com/thamyresdiaspersonal/" target="_blank" rel="noopener"
+          ><svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>@thamyresdiaspersonal</a
+        ><a href="https://www.instagram.com/tdtreinosonline/" target="_blank" rel="noopener"
+          ><svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>@tdtreinosonline</a
+        ><a href="https://www.youtube.com/@thamyresdiaspersonaltrainer" target="_blank" rel="noopener"
+          ><svg class="i" aria-hidden="true"><use href="#i-youtube" /></svg>YouTube</a
+        >
+      </p>
+    </footer>
+    <a class="fl" id="zap" data-m="Oi, Txia! Vim pelo site." aria-label="Falar no WhatsApp"
+      ><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg></a
+    ><a class="fl" id="topo" href="#inicio" aria-label="Voltar ao topo"
+      ><svg class="i" aria-hidden="true"><use href="#i-extra-5" /></svg
+    ></a>
+    <script>
+      (function () {
+        var Z = "https://wa.me/558194170713?text=",
+          $ = function (s) {
+            return document.querySelector(s);
+          },
+          $$ = function (s) {
+            return [].slice.call(document.querySelectorAll(s));
+          },
+          calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        $$("[data-m]").forEach(function (a) {
+          a.href = Z + encodeURIComponent(a.dataset.m);
+          a.target = "_blank";
+          a.rel = "noopener";
+        });
+        /* cada linha do título estica até a mesma largura */
+        function ajusta() {
+          var h = $(".hero h1"),
+            L = h.clientWidth;
+          [].forEach.call(h.children, function (s) {
+            var a = 50,
+              b = 150,
+              i;
+            s.style.transform = "none";
+            for (i = 0; i < 9; i++) {
+              var m = (a + b) / 2;
+              s.style.fontStretch = m + "%";
+              if (s.offsetWidth > L) b = m;
+              else a = m;
+            }
+            s.style.fontStretch = a + "%";
+            var w = s.offsetWidth;
+            if (w > L) s.style.transform = "scaleX(" + L / w + ")";
+          });
+        }
+        /* halter: três prismas de seis lados */
+        var OP = [
+          [10, 15, 20, 30, 45, 60].map(function (n) {
+            return { t: n + "\nminutos", v: n };
+          }),
+          [
+            { t: "em casa", v: "treinar em casa", j: 0 },
+            { t: "na academia", v: "treinar na minha academia", j: 1 },
+            { t: "com a Txia", v: "treinar com você em João Pessoa", j: 2 },
+          ],
+          [
+            { t: "recomeçar\ndo zero", v: "recomeçar do zero" },
+            { t: "ganhar\nforça", v: "ganhar força" },
+            { t: "criar\nrotina", v: "criar rotina" },
+            { t: "correr\nmelhor", v: "correr melhor" },
+            { t: "cuidar do\nlipedema", v: "cuidar do lipedema" },
+            { t: "ter mais\ndisposição", v: "ter mais disposição" },
+          ],
+        ];
+        OP[1] = OP[1].concat(OP[1]);
+        var JEITO = ["Combina com o TD Online", "Combina com a planilha", "Combina com o presencial"],
+          H = $("#halter"),
+          pos = [-4, -5, -3],
+          alvo = [2, 0, 0],
+          R = [],
+          raf = 0,
+          inc = [0, 0],
+          incA = [0, 0];
+        function monta() {
+          H.innerHTML = "";
+          R = [];
+          var cs = getComputedStyle($(".palco")),
+            px = function (v) {
+              var d = document.createElement("i");
+              d.style.cssText = "position:absolute;width:var(" + v + ")";
+              $(".palco").appendChild(d);
+              var w = d.offsetWidth;
+              d.remove();
+              return w;
+            },
+            hw = px("--hw"),
+            mw = px("--mw"),
+            hs = px("--hs"),
+            ms = px("--ms");
+          [
+            [-(mw + hw) / 2, hw, hs],
+            [0, mw, ms],
+            [(mw + hw) / 2, hw, hs],
+          ].forEach(function (g, k) {
+            var r = document.createElement("div"),
+              s = g[2],
+              ap = s * 0.866,
+              F = [];
+            r.className = "rolo r" + k;
+            OP[k].forEach(function (o, i) {
+              var f = document.createElement("div");
+              f.className = "face";
+              f.textContent = o.t;
+              f.style.cssText =
+                "width:" +
+                g[1] +
+                "px;height:" +
+                (s + 1) +
+                "px;left:" +
+                -g[1] / 2 +
+                "px;top:" +
+                -s / 2 +
+                "px;transform:rotateX(" +
+                -i * 60 +
+                "deg) translateZ(" +
+                ap +
+                "px)";
+              r.appendChild(f);
+              F.push(f);
+            });
+            if (k != 1)
+              [-1, 1].forEach(function (d) {
+                var t = document.createElement("div");
+                t.className = "tampa";
+                t.style.cssText =
+                  "width:" +
+                  2 * s +
+                  "px;height:" +
+                  2 * ap +
+                  "px;left:" +
+                  -s +
+                  "px;top:" +
+                  -ap +
+                  "px;transform:translateX(" +
+                  (d * g[1]) / 2 +
+                  "px) rotateY(" +
+                  d * 90 +
+                  "deg)";
+                r.appendChild(t);
+              });
+            H.appendChild(r);
+            R.push({ e: r, x: g[0], F: F });
+          });
+          pinta();
+        }
+        function pinta() {
+          R.forEach(function (r, k) {
+            var a = pos[k] * 60;
+            r.e.style.transform = "translateX(" + r.x + "px) rotateX(" + a + "deg)";
+            r.F.forEach(function (f, i) {
+              var c = Math.cos(((a - i * 60) * Math.PI) / 180),
+                u = Math.sin(((a - i * 60) * Math.PI) / 180);
+              f.style.setProperty(
+                "--d",
+                Math.max(0, Math.min(0.72, (1 - c) * 0.85 - u * 0.12)).toFixed(3),
+              );
+            });
+          });
+          H.style.transform = "rotateX(" + (-5 + inc[1]) + "deg) rotateY(" + (-9 + inc[0]) + "deg)";
+        }
+        function passo() {
+          raf = 0;
+          var m = 0;
+          for (var k = 0; k < 3; k++) {
+            if (arr && arr.k == k) continue;
+            var d = alvo[k] - pos[k];
+            if (Math.abs(d) > 0.002) {
+              pos[k] += d * (k == 1 ? 0.1 : 0.085);
+              m = 1;
+            } else pos[k] = alvo[k];
+          }
+          for (k = 0; k < 2; k++) {
+            var e = incA[k] - inc[k];
+            if (Math.abs(e) > 0.03) {
+              inc[k] += e * 0.08;
+              m = 1;
+            }
+          }
+          pinta();
+          if (m) liga();
+        }
+        function liga() {
+          if (!raf) raf = requestAnimationFrame(passo);
+        }
+        function op(k) {
+          return OP[k][((Math.round(alvo[k]) % 6) + 6) % 6];
+        }
+        function diz() {
+          var t = op(0),
+            l = op(1),
+            q = op(2);
+          $("#manda").href =
+            Z +
+            encodeURIComponent(
+              "Oi, Txia! Vim pelo site. Tenho " +
+                t.v +
+                " minutos por dia, quero " +
+                q.v +
+                " e " +
+                l.v +
+                ".",
+            );
+          $("#manda").target = "_blank";
+          $("#manda").rel = "noopener";
+          $("#combina span").textContent = JEITO[l.j];
+          $("#combina").href = "#j" + l.j;
+          $("#fala").textContent =
+            "Tenho " + t.v + " minutos, quero " + q.v + " e " + l.v + ". " + JEITO[l.j] + ".";
+          $$(".toques button").forEach(function (b, k) {
+            b.setAttribute(
+              "aria-label",
+              ["Tempo", "Lugar", "Objetivo"][k] +
+                ": " +
+                op(k).t.replace("\n", " ") +
+                ". Toque para trocar.",
+            );
+          });
+        }
+        var arr = null,
+          pulou = false;
+        $$(".toques button").forEach(function (b, k) {
+          b.onclick = function () {
+            if (pulou) {
+              pulou = false;
+              return;
+            }
+            alvo[k] = Math.round(alvo[k]) + 1;
+            if (navigator.vibrate) navigator.vibrate(12);
+            diz();
+            liga();
+          };
+          b.onpointerdown = function (e) {
+            pulou = false;
+            if (e.pointerType != "mouse") return;
+            arr = { k: k, y: e.clientY, p: pos[k], m: 0 };
+            b.setPointerCapture(e.pointerId);
+          };
+          b.onpointermove = function (e) {
+            if (!arr || arr.k != k) return;
+            var d = arr.y - e.clientY;
+            if (Math.abs(d) > 5) arr.m = 1;
+            pos[k] = arr.p + d / 95;
+            pinta();
+          };
+          b.onpointerup = b.onpointercancel = function () {
+            if (!arr) return;
+            if (arr.m) {
+              alvo[k] = Math.round(pos[k]);
+              pulou = true;
+              diz();
+            }
+            arr = null;
+            liga();
+          };
+        });
+        $(".hero").addEventListener("pointermove", function (e) {
+          if (e.pointerType != "mouse") return;
+          incA = [(e.clientX / innerWidth - 0.5) * 16, (0.5 - e.clientY / innerHeight) * 8];
+          liga();
+        });
+        $("#combina").addEventListener("click", function () {
+          var j = $("#j" + op(1).j);
+          $$(".j").forEach(function (x) {
+            x.classList.toggle("sel", x == j);
+          });
+          setTimeout(function () {
+            j.classList.remove("sel");
+          }, 3500);
+        });
+        if (calmo) pos = alvo.slice();
+        /* sala: material de cada aula, como está nas legendas dela */
+        var AU = [
+            {
+              n: "Inferiores, a completa",
+              id: "inferiores",
+              c: "shtc",
+              e: "step, peso, caneleira e colchonete",
+            },
+            {
+              n: "Inferiores, a apocalíptica",
+              id: "apocaliptico",
+              c: "shc",
+              e: "step, peso e colchonete, e é descalça mesmo",
+            },
+            { n: "Superiores e abdômen", id: "superiores", c: "phc", e: "banquinho, peso e colchonete" },
+          ],
+          NM = { p: "o banquinho", s: "o step", h: "o peso", t: "a caneleira", c: "o colchonete" },
+          tem = {},
+          V = $("#av"),
+          at = "",
+          visA = false;
+        function sala() {
+          var ks = Object.keys(tem).filter(function (k) {
+              return tem[k];
+            }),
+            m = null,
+            f;
+          AU.forEach(function (a) {
+            var ac = a.c.split("").filter(function (x) {
+                return tem[x];
+              }).length,
+              fa = a.c.length - ac;
+            if (ac >= 2 && fa <= 1 && (!m || fa < m.fa || (fa == m.fa && ac > m.ac)))
+              m = { a: a, ac: ac, fa: fa };
+          });
+          if (m) {
+            f = m.a.c.split("").filter(function (x) {
+              return !tem[x];
+            })[0];
+            $("#at").textContent = m.a.n;
+            $("#ap").textContent =
+              (f ? "Falta só " + NM[f] + ". " : "Você tem tudo. ") +
+              "Essa aula do Movimento Recomece usa " +
+              m.a.e +
+              ". Separe também uma garrafa de água.";
+            $("#al span").textContent = "Quero treinar em casa";
+            $("#al").href =
+              Z +
+              encodeURIComponent(
+                "Oi, Txia! Vim pelo site. Tenho em casa: " +
+                  ks
+                    .map(function (k) {
+                      return NM[k].slice(2);
+                    })
+                    .join(", ") +
+                  ". Quero treinar online com você.",
+              );
+            $("#al").target = "_blank";
+            if (at != m.a.id) {
+              at = m.a.id;
+              V.poster = "vid/" + at + ".jpg";
+              V.src = "vid/" + at + ".mp4";
+              if (visA) V.play().catch(function () {});
+            }
+          } else {
+            at = "";
+            V.pause();
+            $("#at").textContent = ks.length
+              ? "Já dá para sair da inércia"
+              : "Não tem nada? Tem jeito também";
+            $("#ap").textContent =
+              "No meu canal tem a série 10 Dias de Saúde: dez treinos, 100% gratuitos, feitos para quem está sedentária ou desmotivada.";
+          }
+          $("#al").hidden = !m;
+          $("#ay").hidden = !!m;
+          $("#dez").classList.toggle("off", !!m);
+        }
+        $$("#coisas button").forEach(function (b) {
+          b.onclick = function () {
+            var k = b.dataset.c;
+            tem[k] = !tem[k];
+            b.setAttribute("aria-pressed", !!tem[k]);
+            sala();
+          };
+        });
+        sala();
+        /* bola: queda, quique e capítulos */
+        var B = $("#bola"),
+          Bi = $("#bola i"),
+          So = $("#sombra"),
+          Ra = $("#raia"),
+          C = $$("#caps article"),
+          cap = 0,
+          y = 0,
+          vy = 0,
+          x = 0,
+          vx = 0,
+          gr = 0,
+          bx = 0,
+          br = 0,
+          ini = false,
+          ult = 0;
+        function teto() {
+          return Ra.clientHeight - B.offsetHeight - 60;
+        }
+        function quica(ts) {
+          br = 0;
+          var dt = Math.min(0.032, (ts - ult) / 1000 || 0.016);
+          ult = ts;
+          vy -= 2300 * dt;
+          y += vy * dt;
+          x += vx * dt;
+          gr += vx * dt * 1.2;
+          var lim = Math.max(10, (Ra.clientWidth - B.offsetWidth) / 2);
+          if (Math.abs(x) > lim) {
+            x = lim * Math.sign(x);
+            vx *= -0.7;
+          }
+          if (y <= 0) {
+            y = 0;
+            bx = Math.min(0.3, Math.abs(vy) / 4200);
+            vy = Math.abs(vy) < 130 ? 0 : -vy * 0.62;
+            vx *= 0.75;
+          }
+          bx *= 0.86;
+          var s = y / teto();
+          B.style.transform =
+            "translate(" +
+            x.toFixed(1) +
+            "px," +
+            (-y).toFixed(1) +
+            "px) scale(" +
+            (1 + bx) +
+            "," +
+            (1 - bx) +
+            ")";
+          B.style.transformOrigin = "50% 100%";
+          Bi.style.transform = "rotate(" + gr.toFixed(1) + "deg)";
+          So.style.transform = "translateX(" + x.toFixed(1) + "px) scale(" + (1 - s * 0.55) + ")";
+          So.style.opacity = 1 - s * 0.7;
+          if (y > 0 || vy || bx > 0.004 || Math.abs(vx) > 2) br = requestAnimationFrame(quica);
+          else $("#toca").classList.remove("off");
+        }
+        function vai() {
+          if (!br) {
+            ult = performance.now();
+            br = requestAnimationFrame(quica);
+          }
+        }
+        function mostra(n) {
+          C[cap].classList.remove("on");
+          cap = n % C.length;
+          C[cap].classList.add("on");
+          C.forEach(function (c, i) {
+            var v = c.querySelector("video");
+            if (v) {
+              if (i == cap) v.play().catch(function () {});
+              else v.pause();
+            }
+          });
+        }
+        B.onclick = function () {
+          vy = Math.sqrt(2 * 2300 * teto() * 0.96);
+          vx = (Math.random() - 0.5) * 160;
+          $("#toca").textContent = cap + 2 >= C.length ? "De novo?" : "Mais um recomeço";
+          $("#toca").classList.add("off");
+          if (calmo) {
+            mostra(cap + 1);
+            $("#toca").classList.remove("off");
+            return;
+          }
+          vai();
+          setTimeout(function () {
+            mostra(cap + 1);
+          }, 230);
+        };
+        /* nascer do sol calculado para João Pessoa */
+        function nasce(d) {
+          var r = Math.PI / 180,
+            N = Math.floor(
+              (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) -
+                Date.UTC(d.getUTCFullYear(), 0, 0)) /
+                864e5,
+            ),
+            g = ((2 * Math.PI) / 365) * (N - 1),
+            eq =
+              229.18 *
+              (0.000075 +
+                0.001868 * Math.cos(g) -
+                0.032077 * Math.sin(g) -
+                0.014615 * Math.cos(2 * g) -
+                0.040849 * Math.sin(2 * g)),
+            de =
+              0.006918 -
+              0.399912 * Math.cos(g) +
+              0.070257 * Math.sin(g) -
+              0.006758 * Math.cos(2 * g) +
+              0.000907 * Math.sin(2 * g) -
+              0.002697 * Math.cos(3 * g) +
+              0.00148 * Math.sin(3 * g),
+            la = -7.115 * r,
+            ha =
+              Math.acos(
+                Math.cos(90.833 * r) / (Math.cos(la) * Math.cos(de)) - Math.tan(la) * Math.tan(de),
+              ) / r;
+          return Math.round(720 - 4 * (-34.86 + ha) - eq - 180);
+        }
+        var ag = new Date(Date.now() - 108e5),
+          mi = ag.getUTCHours() * 60 + ag.getUTCMinutes(),
+          nh = nasce(ag),
+          ja = mi >= nh;
+        if (mi >= 1080) {
+          nh = nasce(new Date(+ag + 864e5));
+        }
+        $("#hn").textContent = Math.floor(nh / 60) + "h" + ("0" + (nh % 60)).slice(-2);
+        $("#hl").textContent =
+          mi >= 1080
+            ? "o sol nasce amanhã em João Pessoa"
+            : ja
+              ? "o sol nasceu hoje em João Pessoa"
+              : "o sol nasce hoje em João Pessoa";
+        var M = $("#mar"),
+          c = M.getContext("2d"),
+          W,
+          A,
+          D,
+          visM = false,
+          mr = 0,
+          sp = 0;
+        function mix(a, b, t) {
+          return (
+            "rgb(" +
+            a
+              .map(function (v, i) {
+                return Math.round(v + (b[i] - v) * t);
+              })
+              .join() +
+            ")"
+          );
+        }
+        function mede() {
+          W = M.clientWidth;
+          A = M.clientHeight;
+          D = Math.min(devicePixelRatio || 1, 2);
+          M.width = W * D;
+          M.height = A * D;
+        }
+        function palma(x, b, h, i) {
+          c.save();
+          c.translate(x, b);
+          c.strokeStyle = c.fillStyle = "#24150f";
+          c.lineCap = "round";
+          c.lineWidth = h * 0.03;
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(i * 0.1, -h * 0.55, i, -h);
+          c.stroke();
+          c.translate(i, -h);
+          var v = Math.sin(performance.now() / 1400 + x) * 0.04;
+          for (var k = 0; k < 9; k++) {
+            var a = -Math.PI / 2 + (k - 4) * 0.52 + v,
+              l = h * (0.4 + 0.06 * (k % 3)),
+              ex = Math.cos(a) * l,
+              ey = Math.sin(a) * l * 0.6 + l * 0.3;
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.quadraticCurveTo(ex * 0.5, ey - l * 0.42, ex, ey);
+            c.quadraticCurveTo(ex * 0.45, ey - l * 0.2, 0, h * 0.03);
+            c.fill();
+          }
+          c.restore();
+        }
+        function ceu(t) {
+          mr = 0;
+          var r = M.getBoundingClientRect(),
+            p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.5 + A * 0.62)));
+          p = calmo ? 1 : p * p * (3 - 2 * p);
+          sp += (p - sp) * 0.12;
+          var h = A * 0.74,
+            q = W < 700 ? W * 0.3 : Math.min(180, A * 0.27),
+            sy = h + q * 0.9 - q * 1.75 * sp;
+          c.setTransform(D, 0, 0, D, 0, 0);
+          var g = c.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, mix([54, 38, 84], [255, 176, 64], sp));
+          g.addColorStop(0.6, mix([150, 62, 88], [255, 205, 110], sp));
+          g.addColorStop(1, mix([240, 110, 60], [255, 236, 178], sp));
+          c.fillStyle = g;
+          c.fillRect(0, 0, W, h + 1);
+          [2.1, 1.6, 1.25].forEach(function (k, i) {
+            c.fillStyle = "rgba(255,214,120," + (0.1 + 0.07 * i) * (0.4 + sp * 0.6) + ")";
+            c.beginPath();
+            c.arc(W / 2, sy, q * k, 0, 7);
+            c.fill();
+          });
+          g = c.createLinearGradient(0, sy - q, 0, sy + q);
+          g.addColorStop(0, "#ffe07a");
+          g.addColorStop(1, "#ff9a1a");
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(W / 2, sy, q, 0, 7);
+          c.fill();
+          g = c.createLinearGradient(0, h, 0, A);
+          g.addColorStop(0, mix([88, 52, 92], [28, 140, 146], sp));
+          g.addColorStop(1, mix([30, 36, 62], [10, 98, 108], sp));
+          c.fillStyle = g;
+          c.fillRect(0, h, W, A - h);
+          for (var i = 0; i < 17; i++) {
+            var yy = h + 4 + (A - h) * Math.pow(i / 17, 1.5),
+              w = q * (1.7 - i * 0.06) * (0.55 + 0.45 * Math.sin(t / 900 + i * 1.7));
+            c.fillStyle = "rgba(255,216,130," + (0.75 - i * 0.035) * (0.3 + 0.7 * sp) + ")";
+            c.beginPath();
+            c.ellipse(
+              W / 2 + Math.sin(t / 1300 + i) * 9,
+              yy,
+              Math.max(8, w * 0.62),
+              1.4 + i * 0.24,
+              0,
+              0,
+              7,
+            );
+            c.fill();
+          }
+          c.fillStyle = "#e2b57b";
+          c.beginPath();
+          c.moveTo(0, A);
+          for (i = 0; i <= 40; i++) c.lineTo((W * i) / 40, A - 13 - Math.sin(i * 0.5 + t / 1500) * 5);
+          c.lineTo(W, A);
+          c.fill();
+          if (W < 700) {
+            palma(W * 0.03, A + 8, A * 0.44, A * 0.02);
+            palma(W * 0.97, A + 8, A * 0.38, -A * 0.02);
+          } else {
+            palma(W * 0.07, A + 8, A * 0.8, A * 0.12);
+            palma(W * 0.15, A + 8, A * 0.56, -A * 0.05);
+            palma(W * 0.94, A + 8, A * 0.72, -A * 0.13);
+          }
+          var n = $("#hn"),
+            l = $("#hl");
+          n.style.transform = "translate(-50%," + (sy - q * 0.62) + "px)";
+          l.style.transform = "translate(-50%," + Math.max(18, sy - q * (W < 700 ? 1.42 : 1.36)) + "px)";
+          n.style.opacity = l.style.opacity = Math.max(0, sp * 2.2 - 1.2);
+          if (visM && !calmo) mr = requestAnimationFrame(ceu);
+        }
+        /* visibilidade */
+        function olha(e, f, o) {
+          new IntersectionObserver(function (l) {
+            f(l[0].isIntersecting);
+          }, o || {}).observe(e);
+        }
+        olha(M, function (v) {
+          visM = v;
+          if (v) {
+            mede();
+            if (!mr) mr = requestAnimationFrame(ceu);
+          }
+        });
+        olha(
+          $(".tela"),
+          function (v) {
+            visA = v;
+            if (at) {
+              v ? V.play().catch(function () {}) : V.pause();
+            }
+          },
+          { rootMargin: "100px" },
+        );
+        $$(".j video,#caps video").forEach(function (v) {
+          olha(v, function (k) {
+            k && !(v.closest("#caps") && !v.closest(".on")) ? v.play().catch(function () {}) : v.pause();
+          });
+        });
+        olha(
+          Ra,
+          function (v) {
+            if (v && !ini && !calmo) {
+              ini = true;
+              y = teto();
+              vai();
+            }
+          },
+          { threshold: 0.4 },
+        );
+        var io = new IntersectionObserver(
+          function (l) {
+            l.forEach(function (e) {
+              if (e.isIntersecting || e.boundingClientRect.top < 0) {
+                e.target.classList.add("v");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        $$(".cab,.j,.sala,.tela,.lip>div,.alu>*,.chao>*,.fim>div").forEach(function (e) {
+          e.classList.add("sobe");
+          io.observe(e);
+        });
+        addEventListener(
+          "scroll",
+          function () {
+            $("#topo").classList.toggle("on", scrollY > 600);
+          },
+          { passive: true },
+        );
+        var lw = innerWidth;
+        addEventListener("resize", function () {
+          if (innerWidth != lw) {
+            lw = innerWidth;
+            ajusta();
+            monta();
+          }
+          if (visM) mede();
+        });
+        diz();
+        monta();
+        ajusta();
+        if (document.fonts) document.fonts.ready.then(ajusta);
+        setTimeout(liga, 350);
+      })();
+    </script>
+  </body>
+</html>
